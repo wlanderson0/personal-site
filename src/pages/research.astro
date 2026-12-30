@@ -42,7 +42,7 @@ import siteManifest from '../assets/site.webmanifest';
         <p>My work focuses on multi-agent safety and technical governance. I'm particularly interested in thinking about how the safety stack will need to change as we move towards a massively multi-agent world.</p>
         <ul>
           <li>I was MATS 9.0 and 9.1 Fellow in the Multiagent Security stream with <a href="https://wittlab.ai/author/christian-schroeder-de-witt/" target="_blank" rel="noopener noreferrer">Dr. Christian Schroeder de Witt</a>.</li>
-          <li>I was a 2025 Summer Research Fellow at UChicago's Existential Risk Lab, where I worked on subtle attacks<sup class="note" tabindex="0" data-note="Attacks where the adversarial signal is distributed across many interactions, so no single exchange looks malicious on its own.">*</sup> on multi-agent systems in critical infrastructure with <a href="https://lewishammond.com/" target="_blank" rel="noopener noreferrer">Dr. Lewis Hammond</a> and superintelligence deterrence with <a href="https://ari.us/team/morgan-c-plummer/" target="_blank" rel="noopener noreferrer">Morgan C. Plummer</a>.</li>
+          <li>I was a 2025 Summer Research Fellow at UChicago's Existential Risk Lab, where I worked on subtle attacks on multi-agent systems in critical infrastructure with <a href="https://lewishammond.com/" target="_blank" rel="noopener noreferrer">Dr. Lewis Hammond</a> and superintelligence deterrence with <a href="https://ari.us/team/morgan-c-plummer/" target="_blank" rel="noopener noreferrer">Morgan C. Plummer</a>.</li>
           <li>I spent a year-ish on interpretability with Prof. <a href="https://pages.stat.wisc.edu/~zhong35/" target="_blank" rel="noopener noreferrer">Yiqiao Zhong</a> and Prof. <a href="https://junjiehu.github.io/" target="_blank" rel="noopener noreferrer">Junjie Hu</a>.</li>
           <li>I've been told that I'm an excellent <a href="https://en.wikipedia.org/wiki/Rubber_duck_debugging" target="_blank" rel="noopener noreferrer">rubber duck</a>.</li>
         </ul>
@@ -53,6 +53,11 @@ import siteManifest from '../assets/site.webmanifest';
       <section class="publications">
         <h2>Publications</h2>
         <ol class="pub-list">
+          <li>
+            <span class="pub-title"><a href="https://www.cooperativeai.com/post/information-sharing-across-developers-preventing-multi-agent-misuse" target="_blank" rel="noopener noreferrer">Information Sharing Across Developers: Preventing Multi-Agent Misuse</a></span>
+            <span class="pub-authors">Bella Willhite, <strong>William L. Anderson</strong>, Marta Bieńkiewicz</span>
+            <span class="pub-venue">Cooperative AI Foundation memo, 2026.</span>
+          </li>
           <li>
             <span class="pub-title"><a href="https://www.cooperativeai.com/post/lessons-from-multi-agent-safety-incidents" target="_blank" rel="noopener noreferrer">Lessons from Multi-Agent Safety Incidents</a></span>
             <span class="pub-authors"><strong>William L. Anderson</strong></span>
@@ -107,6 +112,7 @@ import siteManifest from '../assets/site.webmanifest';
       <section>
         <h2>Awards &amp; Fellowships</h2>
         <ul>
+          <li>SPAR F26 Best Poster.</li>
           <li>MATS 9.0 + 9.1 Extension Fellowship with Oxford Witt Lab.</li>
           <li>2025 Summer Research Fellowship from UChicago XLab.</li>
           <li>2025–2026 Sophomore Research Fellowship from UW–Madison.</li>
@@ -119,65 +125,5 @@ import siteManifest from '../assets/site.webmanifest';
         <p>© 2026 <span class="signature">W.L.A.</span></p>
       </footer>
     </main>
-
-    <div id="note-popover" class="note-popover" role="tooltip"></div>
-
-    <script>
-      document.addEventListener('DOMContentLoaded', function () {
-        const popover = document.getElementById('note-popover');
-        if (!popover) return;
-        let hideTimer: number | null = null;
-
-        function positionPopover(marker: Element) {
-          const rect = marker.getBoundingClientRect();
-          const popWidth = popover!.offsetWidth;
-          const popHeight = popover!.offsetHeight;
-          const scrollX = window.scrollX;
-          const scrollY = window.scrollY;
-          let left = rect.left + scrollX + rect.width / 2 - popWidth / 2;
-          const top = rect.top + scrollY - popHeight - 10;
-          const minLeft = scrollX + 8;
-          const maxLeft = scrollX + document.documentElement.clientWidth - popWidth - 8;
-          left = Math.max(minLeft, Math.min(maxLeft, left));
-          popover!.style.left = left + 'px';
-          popover!.style.top = top + 'px';
-        }
-
-        function showPopover(marker: Element) {
-          if (hideTimer !== null) {
-            clearTimeout(hideTimer);
-            hideTimer = null;
-          }
-          popover!.textContent = marker.getAttribute('data-note') || '';
-          popover!.classList.add('active');
-          requestAnimationFrame(function () { positionPopover(marker); });
-        }
-
-        function scheduleHide() {
-          if (hideTimer !== null) clearTimeout(hideTimer);
-          hideTimer = window.setTimeout(function () {
-            popover!.classList.remove('active');
-            hideTimer = null;
-          }, 300);
-        }
-
-        function cancelHide() {
-          if (hideTimer !== null) {
-            clearTimeout(hideTimer);
-            hideTimer = null;
-          }
-        }
-
-        document.querySelectorAll('sup.note').forEach(function (marker) {
-          marker.addEventListener('mouseenter', function () { showPopover(marker); });
-          marker.addEventListener('mouseleave', scheduleHide);
-          marker.addEventListener('focus', function () { showPopover(marker); });
-          marker.addEventListener('blur', scheduleHide);
-        });
-
-        popover.addEventListener('mouseenter', cancelHide);
-        popover.addEventListener('mouseleave', scheduleHide);
-      });
-    </script>
   </body>
 </html>
